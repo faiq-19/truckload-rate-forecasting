@@ -1,0 +1,434 @@
+{
+  "model_selection": "results/final_model_selection.json",
+  "training": {
+    "n": 48000,
+    "first_date": "2025-01-01",
+    "last_date": "2025-10-31",
+    "recency_weight_reference_date": "2025-10-31"
+  },
+  "strategies": {
+    "full": {
+      "policy": "single",
+      "configurations": {
+        "primary": {
+          "geography": "extended",
+          "half_life": 30,
+          "piecewise": "none",
+          "max_iter": 6000
+        }
+      },
+      "required_columns_by_component": {
+        "primary": [
+          "pickup",
+          "delivery",
+          "distance",
+          "equipment",
+          "weight",
+          "date",
+          "pickup_lat",
+          "pickup_lon",
+          "delivery_lat",
+          "delivery_lon",
+          "market_index"
+        ]
+      },
+      "fit_seconds": 263.07699082399995,
+      "inference_seconds": 0.15887180500067188,
+      "n_predictions": 12000,
+      "calibration": {
+        "method": "distance_band_proportional_median",
+        "distance_cutoffs_miles": [
+          300,
+          700,
+          1500
+        ],
+        "minimum_group_size": 30,
+        "fallback": "global_median",
+        "history": "complete_forward_oof",
+        "mode": "per_mile",
+        "units": "usd_per_mile",
+        "global_median_adjustment": 0.03472136684819759,
+        "bands": {
+          "up to 300": 0.04508859895467088,
+          "300\u2013700": 0.03724379242608339,
+          "700\u20131500": 0.03360016094501342,
+          "over 1500": 0.032359665897435365
+        },
+        "band_equipment": {},
+        "n_oof_residuals": 38745,
+        "windows": [
+          {
+            "first_training_date": "2025-01-01",
+            "last_training_date": "2025-02-28",
+            "first_residual_date": "2025-03-01",
+            "last_residual_date": "2025-04-30",
+            "n_train": 9255,
+            "n_residuals": 9855,
+            "reused": false,
+            "converged": true,
+            "iterations": 1455,
+            "fit_seconds": 18.37658227999964,
+            "prediction_seconds": 0.12297756599946297
+          },
+          {
+            "first_training_date": "2025-01-01",
+            "last_training_date": "2025-04-30",
+            "first_residual_date": "2025-05-01",
+            "last_residual_date": "2025-06-30",
+            "n_train": 19110,
+            "n_residuals": 9696,
+            "reused": false,
+            "converged": true,
+            "iterations": 2210,
+            "fit_seconds": 50.772739981000996,
+            "prediction_seconds": 0.1293125929987582
+          },
+          {
+            "first_training_date": "2025-01-01",
+            "last_training_date": "2025-06-30",
+            "first_residual_date": "2025-07-01",
+            "last_residual_date": "2025-08-31",
+            "n_train": 28806,
+            "n_residuals": 9671,
+            "reused": false,
+            "converged": true,
+            "iterations": 2547,
+            "fit_seconds": 85.76740384599907,
+            "prediction_seconds": 0.14589652600079717
+          },
+          {
+            "first_training_date": "2025-01-01",
+            "last_training_date": "2025-08-31",
+            "first_residual_date": "2025-09-01",
+            "last_residual_date": "2025-10-31",
+            "n_train": 38477,
+            "n_residuals": 9523,
+            "reused": false,
+            "converged": true,
+            "iterations": 1416,
+            "fit_seconds": 61.62653134500033,
+            "prediction_seconds": 0.14360717199997453
+          }
+        ],
+        "band_counts": {
+          "up to 300": 3225,
+          "300\u2013700": 9995,
+          "700\u20131500": 14506,
+          "over 1500": 11019
+        },
+        "fallback_bands": []
+      },
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "nonpositive_floor_adjustments": 0,
+      "rounding_floor_adjustments": 0,
+      "total_floor_adjustments": 0,
+      "floor_usd": 0.01,
+      "components": {
+        "primary": {
+          "huber_parameters": {
+            "epsilon": 1.35,
+            "alpha": 0.1,
+            "max_iter": 6000,
+            "tol": 1e-06
+          },
+          "converged": true,
+          "iterations": 952,
+          "scaling": {
+            "copy": true,
+            "with_mean": false,
+            "with_std": true
+          },
+          "weight_median_lb": 31493.5,
+          "market_index_median": 1.0558
+        }
+      }
+    },
+    "december": {
+      "policy": "single",
+      "configurations": {
+        "primary": {
+          "geography": "core",
+          "half_life": 60,
+          "piecewise": "none",
+          "max_iter": 6000
+        }
+      },
+      "required_columns_by_component": {
+        "primary": [
+          "pickup",
+          "delivery",
+          "distance",
+          "equipment",
+          "weight",
+          "date"
+        ]
+      },
+      "fit_seconds": 5.282807928999318,
+      "inference_seconds": 0.02970744100093725,
+      "n_predictions": 31,
+      "calibration": null,
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "nonpositive_floor_adjustments": 0,
+      "rounding_floor_adjustments": 0,
+      "total_floor_adjustments": 0,
+      "floor_usd": 0.01,
+      "components": {
+        "primary": {
+          "huber_parameters": {
+            "epsilon": 1.35,
+            "alpha": 0.1,
+            "max_iter": 6000,
+            "tol": 1e-06
+          },
+          "converged": true,
+          "iterations": 159,
+          "scaling": {
+            "copy": true,
+            "with_mean": false,
+            "with_std": true
+          },
+          "weight_median_lb": 31493.5,
+          "market_index_median": null
+        }
+      }
+    }
+  },
+  "validation": {
+    "overall": {
+      "n": 12000,
+      "minimum": 185.83,
+      "maximum": 6962.22,
+      "mean": 2389.2362716666667,
+      "median": 2065.0550000000003,
+      "standard_deviation": 1376.0876949901422,
+      "percentiles": {
+        "1": 350.9784,
+        "5": 627.6915,
+        "25": 1293.0925000000002,
+        "50": 2065.0550000000003,
+        "75": 3395.4575,
+        "95": 4977.249999999999,
+        "99": 5849.4823000000015
+      }
+    },
+    "by_month": {
+      "2025-11": {
+        "n": 5836,
+        "minimum": 192.24,
+        "maximum": 6962.22,
+        "mean": 2393.8368814256337,
+        "median": 2071.745,
+        "standard_deviation": 1385.4178093262187,
+        "percentiles": {
+          "1": 354.813,
+          "5": 613.3575,
+          "25": 1283.165,
+          "50": 2071.745,
+          "75": 3409.2850000000003,
+          "95": 5004.195,
+          "99": 5879.472999999997
+        }
+      },
+      "2025-12": {
+        "n": 6164,
+        "minimum": 185.83,
+        "maximum": 6862.34,
+        "mean": 2384.8804704737186,
+        "median": 2060.045,
+        "standard_deviation": 1367.1811111984703,
+        "percentiles": {
+          "1": 342.1342,
+          "5": 647.5145,
+          "25": 1299.1425,
+          "50": 2060.045,
+          "75": 3383.58,
+          "95": 4961.126499999998,
+          "99": 5808.877799999999
+        }
+      }
+    },
+    "by_equipment": {
+      "Dry Van": {
+        "n": 6780,
+        "minimum": 185.83,
+        "maximum": 6294.39,
+        "mean": 2275.223936578171,
+        "median": 1975.625,
+        "standard_deviation": 1306.300227831794,
+        "percentiles": {
+          "1": 323.0398,
+          "5": 590.4855,
+          "25": 1223.3675,
+          "50": 1975.625,
+          "75": 3257.5225,
+          "95": 4745.968999999998,
+          "99": 5491.6989
+        }
+      },
+      "Flatbed": {
+        "n": 2169,
+        "minimum": 218.57,
+        "maximum": 6588.68,
+        "mean": 2457.311475334255,
+        "median": 2103.93,
+        "standard_deviation": 1407.1559643548728,
+        "percentiles": {
+          "1": 366.9416,
+          "5": 693.448,
+          "25": 1314.85,
+          "50": 2103.93,
+          "75": 3560.18,
+          "95": 5103.373999999999,
+          "99": 5958.944800000001
+        }
+      },
+      "Reefer": {
+        "n": 3051,
+        "minimum": 254.89,
+        "maximum": 6962.22,
+        "mean": 2594.201370042609,
+        "median": 2243.02,
+        "standard_deviation": 1474.4307885224703,
+        "percentiles": {
+          "1": 402.61,
+          "5": 673.095,
+          "25": 1445.5149999999999,
+          "50": 2243.02,
+          "75": 3713.4449999999997,
+          "95": 5412.205,
+          "99": 6297.969999999999
+        }
+      }
+    },
+    "by_city_familiarity": {
+      "known": {
+        "n": 10553,
+        "minimum": 192.73,
+        "maximum": 6962.22,
+        "mean": 2397.740354401592,
+        "median": 2069.21,
+        "standard_deviation": 1378.6298878112577,
+        "percentiles": {
+          "1": 360.248,
+          "5": 638.2139999999999,
+          "25": 1293.16,
+          "50": 2069.21,
+          "75": 3406.44,
+          "95": 4995.241999999999,
+          "99": 5869.158799999996
+        }
+      },
+      "unfamiliar": {
+        "n": 1447,
+        "minimum": 185.83,
+        "maximum": 6544.74,
+        "mean": 2327.2158258465793,
+        "median": 2010.06,
+        "standard_deviation": 1355.7913528975241,
+        "percentiles": {
+          "1": 312.0274,
+          "5": 533.673,
+          "25": 1292.62,
+          "50": 2010.06,
+          "75": 3287.205,
+          "95": 4881.327000000001,
+          "99": 5731.3679999999995
+        }
+      }
+    }
+  },
+  "december": {
+    "overall": {
+      "n": 31,
+      "minimum": 827.75,
+      "maximum": 834.54,
+      "mean": 832.787741935484,
+      "median": 834.54,
+      "standard_deviation": 2.971098102285182,
+      "percentiles": {
+        "1": 827.75,
+        "5": 827.75,
+        "25": 831.145,
+        "50": 834.54,
+        "75": 834.54,
+        "95": 834.54,
+        "99": 834.54
+      }
+    },
+    "minimum_dates": [
+      "2025-12-06",
+      "2025-12-07",
+      "2025-12-13",
+      "2025-12-14",
+      "2025-12-20",
+      "2025-12-21",
+      "2025-12-27",
+      "2025-12-28"
+    ],
+    "maximum_dates": [
+      "2025-12-01",
+      "2025-12-02",
+      "2025-12-03",
+      "2025-12-04",
+      "2025-12-05",
+      "2025-12-08",
+      "2025-12-09",
+      "2025-12-10",
+      "2025-12-11",
+      "2025-12-12",
+      "2025-12-15",
+      "2025-12-16",
+      "2025-12-17",
+      "2025-12-18",
+      "2025-12-19",
+      "2025-12-22",
+      "2025-12-23",
+      "2025-12-24",
+      "2025-12-25",
+      "2025-12-26",
+      "2025-12-29",
+      "2025-12-30",
+      "2025-12-31"
+    ]
+  },
+  "outputs": {
+    "validation_predictions.csv": {
+      "rows": 12000,
+      "bytes": 214180,
+      "sha256": "aae1fb0d6e5a55668b71f9d0bf95c529582b661598f2f05b02399321209a885e"
+    },
+    "december_predictions.csv": {
+      "rows": 31,
+      "bytes": 1829,
+      "sha256": "86284a24ad04d1fa3445dd306d1d5a45cdc9296e41f7de8671ee405707cf61b1"
+    }
+  },
+  "protected_input_sha256": {
+    "before": {
+      "data/train-test.csv": "892980fd20bac7ac0ca4ec31d3981fca48d52dec88e4f02642ab955f1efb40fe",
+      "data/validation.csv": "f6cdc7c367b397b90b319fc7ad30fd0e1893fd6a714816dda54c303b0fe71151",
+      "data/validation-predictions-template.csv": "79de15adabcf807b8636b9b47ebe964d451fbcb343056c44a2c4b54a219891c6",
+      "data/december-chart-inputs.csv": "d4a0cba969e315eae3c967268914960547dc6589568e07bf6182551bdc267e6e",
+      "score.py": "f73af4f34acf0c43cdd6e2cd6b2c0ec8b9da4420fd6fdcd69bd86e14d4868634",
+      "results/final_model_selection.json": "8c0401836e1f5ba5f8f1276270a72793034bf7ea3b94445fc506634aad964dd0"
+    },
+    "after": {
+      "data/train-test.csv": "892980fd20bac7ac0ca4ec31d3981fca48d52dec88e4f02642ab955f1efb40fe",
+      "data/validation.csv": "f6cdc7c367b397b90b319fc7ad30fd0e1893fd6a714816dda54c303b0fe71151",
+      "data/validation-predictions-template.csv": "79de15adabcf807b8636b9b47ebe964d451fbcb343056c44a2c4b54a219891c6",
+      "data/december-chart-inputs.csv": "d4a0cba969e315eae3c967268914960547dc6589568e07bf6182551bdc267e6e",
+      "score.py": "f73af4f34acf0c43cdd6e2cd6b2c0ec8b9da4420fd6fdcd69bd86e14d4868634",
+      "results/final_model_selection.json": "8c0401836e1f5ba5f8f1276270a72793034bf7ea3b94445fc506634aad964dd0"
+    }
+  },
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "catboost": "1.2.10"
+  }
+}
